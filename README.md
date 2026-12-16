@@ -43,12 +43,18 @@ Mainly activated by voice through the wake phrase **“Molly”**, she also supp
 
 <em>"Get Molly ready to chat with you in no time!"</em>
 
-**Step 1:** Install Python 3.10 or higher.
+### 🪄 Option A: One-Click Desktop GUI (Easiest — No Terminal Needed!)
+1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) *(tick **"Add python.exe to PATH"**)*.
+2. Click the green **Code** button above → **Download ZIP** and extract the folder.
+3. Double-click **`Start_Molly.bat`** — Molly automatically sets up her environment and opens her cheerful desktop chat window!
+4. Click **🔑 API Key** inside the window, paste your free key from [Google AI Studio](https://aistudio.google.com/apikey), and start talking or typing! 🤖✨
 
-**Step 2:** Clone or download this project and navigate to the folder:
+### 💻 Option B: Terminal Setup
+
+**Step 1:** Clone and enter the folder:
 ```bash
-git clone https://github.com/Salt73/Molly.git
-cd Molly
+git clone https://github.com/Salt73/Molly-the-assistant.git
+cd Molly-the-assistant
 ```
 
 **Step 3:** (Recommended) Create and activate a virtual environment:
