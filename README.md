@@ -1,7 +1,7 @@
-<!-- 🎙️ Molly the AI Assistant 🎙️ -->
+<!--  Molly the AI Assistant  -->
 
 <p align="center"></p>
-<h1 align="center">🤖 Molly the AI Voice Assistant</h1>
+<h1 align="center"> Molly the AI Voice Assistant</h1>
 <p align="center">
   <i>“Hello, I’m Molly — the smart voice assistant powered by Google Gemini and OpenAI!”</i><br>
   <b>Your voice-enabled AI buddy for chatting, helping, and exploring ideas with sound and text.</b>
@@ -15,49 +15,49 @@
 
 ---
 
-## 🤖 Meet Molly — Your Voice-Powered AI Companion
+## Meet Molly — Your Voice-Powered AI Companion
 
-Molly is an intelligent AI assistant that listens to you and talks back, built on Google’s modern **`google-genai`** SDK (`gemini-3.8-flash` by default, with automatic fallback to `gemini-flash-latest`) with OpenAI-powered text-to-speech and automatic local fallback.  
-Mainly activated by voice through the wake phrase **“Molly”**, she also supports full keyboard chat via `--text`!
+Molly is an intelligent AI assistant that listens to you and talks back, built on Google’s modern**`google-genai`**SDK (`gemini-3.8-flash` by default, with automatic fallback to `gemini-flash-latest`) with OpenAI-powered text-to-speech and automatic local fallback.
+Mainly activated by voice through the wake phrase**“Molly”**, she also supports full keyboard chat via `--text`!
 
-- 🎙️ **Voice Activation:** Just say “Hello Molly” to wake her up and start talking naturally.  
-- 💬 **Chat & Voice:** Speak into your mic (`python molly.py`) or type your requests (`python molly.py --text`) and get cheerful, conversational AI responses.  
-- 🔊 **Natural TTS:** Molly speaks responses aloud sentence-by-sentence using OpenAI TTS (`nova`) or local `pyttsx3` synthesis for zero-wait dialogue.  
-- 📝 **Conversation Logs:** All interactions are saved with timestamps in daily `logs/chatlog-YYYY-MM-DD.txt` files for review.  
-- 🎛️ **Robust and Responsive:** Designed with ambient noise calibration, `.env` key loading, and graceful error handling.
-
----
-
-## ⚡ Features
-
-- **Wake word detection:** Molly listens actively in the background and wakes up when called by name.  
-- **Cheerful Molly persona:** Built-in system prompt keeps replies warm, natural, and concise when spoken aloud.  
-- **Streaming AI replies:** Responses stream sentence-by-sentence so Molly starts speaking right away.  
-- **Dual input modes:** Voice mode by default, or `--text` keyboard chat mode when you’re in a quiet room.  
-- **Configurable TTS:** Uses cloud OpenAI audio when `OPENAI_API_KEY` is set, or seamlessly falls back to offline `pyttsx3`.  
-- **Daily logging:** Timestamps and conversation history saved to `logs/` automatically.
+-**Voice Activation:**Just say “Hello Molly” to wake her up and start talking naturally.
+-**Chat & Voice:**Speak into your mic (`python molly.py`) or type your requests (`python molly.py --text`) and get cheerful, conversational AI responses.
+-**Natural TTS:**Molly speaks responses aloud sentence-by-sentence using OpenAI TTS (`nova`) or local `pyttsx3` synthesis for zero-wait dialogue.
+-**Conversation Logs:**All interactions are saved with timestamps in daily `logs/chatlog-YYYY-MM-DD.txt` files for review.
+-**Robust and Responsive:**Designed with ambient noise calibration, `.env` key loading, and graceful error handling.
 
 ---
 
-## 🛠️ Molly’s Toolkit - Installation Guide
+## Features
+
+-**Wake word detection:**Molly listens actively in the background and wakes up when called by name.
+-**Cheerful Molly persona:**Built-in system prompt keeps replies warm, natural, and concise when spoken aloud.
+-**Streaming AI replies:**Responses stream sentence-by-sentence so Molly starts speaking right away.
+-**Dual input modes:**Voice mode by default, or `--text` keyboard chat mode when you’re in a quiet room.
+-**Configurable TTS:**Uses cloud OpenAI audio when `OPENAI_API_KEY` is set, or seamlessly falls back to offline `pyttsx3`.
+-**Daily logging:**Timestamps and conversation history saved to `logs/` automatically.
+
+---
+
+## Molly’s Toolkit - Installation Guide
 
 <em>"Get Molly ready to chat with you in no time!"</em>
 
-### 🪄 Option A: One-Click Desktop GUI (Easiest — No Terminal Needed!)
+### Option A: One-Click Desktop GUI (Easiest — No Terminal Needed!)
 1. Install **Python 3.10+** from [python.org](https://www.python.org/downloads/) *(tick **"Add python.exe to PATH"**)*.
-2. Click the green **Code** button above → **Download ZIP** and extract the folder.
-3. Double-click **`Start_Molly.bat`** — Molly automatically sets up her environment and opens her cheerful desktop chat window!
+2. Click the green**Code**button above →**Download ZIP**and extract the folder.
+3. Double-click**`Start_Molly.bat`**— Molly automatically sets up her environment and opens her cheerful desktop chat window!
 4. Click **🔑 API Key** inside the window, paste your free key from [Google AI Studio](https://aistudio.google.com/apikey), and start talking or typing! 🤖✨
 
-### 💻 Option B: Terminal Setup
+### Option B: Terminal Setup
 
-**Step 1:** Clone and enter the folder:
+**Step 1:**Clone and enter the folder:
 ```bash
 git clone https://github.com/Salt73/Molly-the-assistant.git
 cd Molly-the-assistant
 ```
 
-**Step 3:** (Recommended) Create and activate a virtual environment:
+**Step 3:**(Recommended) Create and activate a virtual environment:
 
 - On Windows:
   ```bash
@@ -70,15 +70,15 @@ cd Molly-the-assistant
   source venv/bin/activate
   ```
 
-**Step 4:** Install dependencies:
+**Step 4:**Install dependencies:
 ```bash
 pip install -r requirements.txt
 ```
 
-> 📌 **Note:**  
+>**Note:**
 > Installing `pyaudio` may require system packages such as PortAudio (`brew install portaudio` on macOS, `sudo apt install python3-pyaudio` on Ubuntu). If you only want keyboard mode (`--text`), `pyaudio` is not used at runtime.
 
-**Step 5:** Configure your API keys:
+**Step 5:**Configure your API keys:
 ```bash
 cp .env.example .env
 ```
@@ -86,36 +86,36 @@ Open `.env` and set your `GOOGLE_API_KEY` (get one free from [Google AI Studio](
 
 ---
 
-## 🎬 How to Wake Molly and Start Talking
+## How to Wake Molly and Start Talking
 
-### 🎙️ Voice Mode (Wake Word)
+### Voice Mode (Wake Word)
 ```bash
 python molly.py
 ```
-- Speak **“Hello Molly”** (or “Molly, ...”) to wake her up.  
-- Ask questions, brainstorm ideas, or just chat naturally.  
-- Say **“that’s all”** or **“goodbye”** to let Molly go back to sleep.  
+- Speak**“Hello Molly”**(or “Molly, ...”) to wake her up.
+- Ask questions, brainstorm ideas, or just chat naturally.
+- Say**“that’s all”**or**“goodbye”**to let Molly go back to sleep.
 
-### ⌨️ Keyboard Chat Mode
+### ⌨ Keyboard Chat Mode
 ```bash
 python molly.py --text
 ```
-- Type your messages and press **Enter** — Molly still speaks her answers aloud!  
-- Type **`goodbye`** or **`that's all`** to exit.
+- Type your messages and press**Enter**— Molly still speaks her answers aloud!
+- Type**`goodbye`**or**`that's all`**to exit.
 
 ---
 
-## 👩‍🔬 For Curious Techies
+## For Curious Techies
 
-Want more? Add a GUI button, extend with multi-language support, or customize `GEMINI_MODEL` in `.env`!  
+Want more? Add a GUI button, extend with multi-language support, or customize `GEMINI_MODEL` in `.env`!
 Use Molly for productivity, accessibility, creative experiments, or just for fun!
 
-> “Call out to Molly and let your ideas spark — she’s ready to listen, help, and chat with you!”  
+> “Call out to Molly and let your ideas spark — she’s ready to listen, help, and chat with you!”
 > — Your friendly neighborhood voice assistant
 
 ---
 
-<h3 align="center">🤖 Enjoy Chatting with Molly!</h3>
+<h3 align="center"> Enjoy Chatting with Molly!</h3>
 <p align="center"><i>“Molly listens, replies, and remembers your words. Try it and see!”</i></p>
 <p align="center">Made with Python by Mohammed Sultan</p>
 <p align="center">
