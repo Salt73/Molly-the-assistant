@@ -1,4 +1,4 @@
-"""Molly the AI Voice Assistant.
+﻿"""Molly the AI Voice Assistant.
 
 Run `python molly.py` for voice mode (wake word "Molly"),
 or `python molly.py --text` to chat with Molly using the keyboard.
@@ -29,7 +29,7 @@ WAKE_WORD = "molly"
 STOP_PHRASES = ("that's all", "goodbye")
 
 GEMINI_MODEL_DEFAULT = "gemini-3.8-flash"  # override with the GEMINI_MODEL env var
-GEMINI_MODEL_FALLBACKS = ("gemini-3.7-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite")
+GEMINI_MODEL_FALLBACKS = ("gemini-3.7-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash-lite", "gemini-flash-latest")
 MAX_HISTORY_MESSAGES = 20  # keep the last N messages (10 exchanges) as context
 
 MOLLY_PERSONA = (
@@ -289,9 +289,15 @@ def answer(brain: MollyBrain, request: str, speaker: Speaker) -> None:
 # ----------------------------------------------------------------------- modes
 def run_voice_mode(brain: MollyBrain, speaker: Speaker) -> None:
     rec = sr.Recognizer()
-    mic = sr.Microphone()
-    print("Calibrating microphone, please stay quiet for a moment...")
-    calibrate(rec, mic)
+    try:
+        mic = sr.Microphone()
+        print("Calibrating microphone, please stay quiet for a moment...")
+        calibrate(rec, mic)
+    except (OSError, AttributeError, ImportError) as exc:  # no mic / PyAudio missing
+        print(f"[Could not open a microphone: {exc}]")
+        print("Check that a microphone is connected and enabled, or chat by keyboard with:")
+        print("    python molly.py --text")
+        return
 
     sleeping = True
     print(f"Molly is ready. Say '{WAKE_WORD}' to wake me up. (Ctrl+C to quit)")
